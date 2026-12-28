@@ -1,0 +1,48 @@
+-- Press Run: the rows of every query are shown as a table.
+-- The database keeps its tables between runs, so this script removes its own first.
+DROP TABLE IF EXISTS students;
+
+CREATE TABLE students (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(50) NOT NULL,
+  city VARCHAR(50),
+  marks INT
+);
+
+INSERT INTO students (name, city, marks) VALUES
+  ('Asha', 'Hyderabad', 91),
+  ('Ravi', 'Chennai', 78),
+  ('Meera', 'Hyderabad', 85),
+  ('John', 'Mumbai', 67);
+
+
+CREATE TABLE Department(
+    dept_no INT,
+    depy_name VARCHAR(20)
+
+);
+
+INSERT INTO Department
+VALUES
+(100,'AI&DS'),
+(200,'Computer'),
+(300,'Electrical'),
+(400,'IT');
+
+
+SELECT name, city, marks
+FROM students
+ORDER BY marks DESC;
+
+SELECT city, COUNT(*) AS students, ROUND(AVG(marks), 1) AS average
+FROM students
+GROUP BY city
+ORDER BY average DESC;
+
+SELECT employee.emp_id,employee.emp_name,employee.dept_no,department.dept_name FROM employee
+INNER JOIN department on employee.dept_no = department.dept_no;
+
+SELECT AVG(marks) FROM students;
+
+update students 
+set gender='Male' WHERE id=12;
